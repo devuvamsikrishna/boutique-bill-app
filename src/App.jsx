@@ -1,6 +1,7 @@
 import React, { useMemo, useRef, useState } from "react";
 import html2canvas from "html2canvas";
 import { motion } from "framer-motion";
+import signature from "./assets/signature.png";
 
 export default function BoutiqueBillApp() {
   const [form, setForm] = useState({
@@ -9,7 +10,6 @@ export default function BoutiqueBillApp() {
     dress: "Blouse Stitching",
     amount: "",
     advance: "",
-    delivery: "",
     notes: "",
   });
 
@@ -64,6 +64,7 @@ export default function BoutiqueBillApp() {
             <h2 style={subTitle}>Enter Bill Details</h2>
 
             <div style={{ display: "grid", gap: "14px" }}>
+            
               <input
                 placeholder="Customer Name"
                 style={inp}
@@ -102,11 +103,7 @@ export default function BoutiqueBillApp() {
                 onChange={(e) => update("advance", e.target.value)}
               />
 
-              <input
-                type="date"
-                style={inp}
-                onChange={(e) => update("delivery", e.target.value)}
-              />
+              
 
               <textarea
                 rows="3"
@@ -135,20 +132,49 @@ export default function BoutiqueBillApp() {
             whileHover={{ scale: 1.01 }}
             style={cardStyle}
           >
-            <div style={billHeader}>
-              <h2 style={{ fontSize: "36px", color: "#c2185b", margin: 0 }}>
-                DSK Boutique
-              </h2>
-              <p style={{ margin: "8px 0" }}>Ladies Designer Boutique</p>
-              <p>Bill No: {billNo}</p>
-            </div>
+            <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "start",
+                  borderBottom: "2px solid #f8bbd0",
+                  paddingBottom: "16px",
+                }}
+              >
+                <div>
+                  <h2 style={{ fontSize: "36px", color: "#c2185b", margin: 0 }}>
+                    DSK Boutique
+                  </h2>
+                  <p style={{ margin: "8px 0" }}>Ladies Designer Boutique</p>
+                  <p style={{ marginTop: "8px", textAlign: "left" }}>
+                    Bill No: {billNo}
+                  </p>
+                </div>
 
-            <div style={{ marginTop: "18px", lineHeight: "1.9" }}>
-              <div>Date: {today}</div>
-              <div>Customer: {form.customer || "-"}</div>
-              <div>Mobile: {form.mobile || "-"}</div>
-              <div>Delivery: {form.delivery || "-"}</div>
-            </div>
+                <div
+                  style={{
+                    fontSize: "16px",
+                    fontWeight: "600",
+                    color: "#555",
+                    marginTop: "8px",
+                  }}
+                >
+                  Date: {today}
+                </div>
+              </div>
+
+            <div
+                style={{
+                  marginTop: "18px",
+                  lineHeight: "2",
+                  textAlign: "left",
+                  fontSize: "20px",
+                  color: "#555",
+                }}
+              >
+                <div>Customer: {form.customer || "-"}</div>
+                <div>Mobile: {form.mobile || "-"}</div>
+              </div>
 
             <table style={table}>
               <thead>
@@ -169,18 +195,46 @@ export default function BoutiqueBillApp() {
               <div>Advance: ₹{adv}</div>
               <div style={balanceText}>Total: ₹{bal}</div>
             </div>
+            {/*-------------------footer-------------------*/}
+            <div
+              style={{
+                marginTop: "30px",
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "end",
+                borderTop: "2px solid #f8bbd0",
+                paddingTop: "18px",
+              }}
+            >
+            <div style={{ textAlign: "left" }}>
 
-            <div style={footer}>
-              ✨ Thank You Visit Again ✨
-              <br />
-              {form.notes}
+              <img
+                src={signature}
+                alt="signature"
+                style={{
+                  width: "150px",
+                  marginTop: "50px",
+                }}
+              />
+
+              <div style={{ fontSize: "15px", color: "#555" }}>
+                Authorized Signature
+              </div>
             </div>
+
+              <div style={{ textAlign: "right", fontSize: "16px" }}>
+                ✨ Thank You Visit Again ✨
+                <br />
+                {form.notes}
+              </div>
+          </div>
           </motion.div>
         </div>
       </div>
     </motion.div>
   );
 }
+
 
 /* styles */
 
